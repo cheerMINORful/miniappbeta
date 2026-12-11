@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ed">
+<title>Мінізастосунок — бета</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#fff8ed;color:#422d38;font:16px/1.5 system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}main{width:min(100%,420px)}.top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.13em;font-weight:700;margin-bottom:16px;color:#805e6b}.tag{background:#fce0e8;padding:5px 12px;border-radius:20px;letter-spacing:.04em}.hero{background:#ffe5a8;border:1px solid #f1d28c;border-radius:28px;padding:27px 22px;text-align:center}.emoji{font-size:52px;line-height:1.2}h1{font-size:27px;line-height:1.2;margin:13px 0 8px;overflow-wrap:anywhere}p{margin:0;color:#745b64}.panel{margin-top:14px;padding:18px;background:white;border:1px solid #f0dfda;border-radius:22px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#896d77;font-weight:700}.value{margin-top:5px;overflow-wrap:anywhere;font-weight:600}.status{display:flex;gap:8px;align-items:center}.dot{width:9px;height:9px;background:#d39745;border-radius:50%;flex:none}.dot.ok{background:#43875b}button{width:100%;border:0;border-radius:16px;min-height:52px;font:inherit;font-weight:700;cursor:pointer;margin-top:12px;background:#eeb7ce;color:#422d38}button.secondary{background:#f4e9e9}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #88516b;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.foot{text-align:center;font-size:12px;color:#896d77;margin-top:18px}.count{font-variant-numeric:tabular-nums}button#reset{min-height:40px;font-size:14px;background:transparent;margin-top:4px}</style>
+</head>
+<body><main>
+<div class="top"><span>МІНІЗАСТОСУНОК / ТЕСТ</span><span class="tag">БЕТА 0.1</span></div>
+<section class="hero"><div class="emoji" aria-hidden="true">🐰</div><h1 id="greeting">Привіт!</h1><p>Вітаємо в тестовому застосунку ♡</p></section>
+<section class="panel"><div class="label">Підключення</div><div class="value status"><span class="dot" id="dot"></span><span id="status">Перевіряємо Telegram…</span></div><div class="label" style="margin-top:13px">Профіль</div><div class="value" id="profile">—</div></section>
+<section class="panel"><div class="label">Перевірка кнопки</div><div class="value" aria-live="polite">Натискань: <span class="count" id="count">0</span></div><button id="tap">Натисни на мене ♡</button><button id="reset">Скинути лічильник</button></section>
+<button class="secondary" id="close" disabled>Закрити застосунок</button>
+<p class="foot">Тестова версія · дані нікуди не надсилаються</p>
+</main><script>
+(()=>{const tg=window.Telegram?.WebApp;const user=tg?.initDataUnsafe?.user;const inTelegram=Boolean(tg?.initData);const $=id=>document.getElementById(id);let count=0;if(inTelegram){tg.ready();tg.expand();$('dot').classList.add('ok');$('status').textContent='Відкрито в Telegram';$('close').disabled=false;if(user){$('greeting').textContent='Привіт, '+(user.first_name||'друг')+'!';$('profile').textContent=user.username?'@'+user.username:([user.first_name,user.last_name].filter(Boolean).join(' ')||'Ім’я не передано');}else{$('profile').textContent='Telegram не передав дані профілю';}}else{$('status').textContent='Режим браузера / немає даних запуску';$('profile').textContent='Відкрий через свого Telegram-бота';}const render=()=>$('count').textContent=String(count);$('tap').addEventListener('click',()=>{count++;render();if(inTelegram){try{tg.HapticFeedback?.impactOccurred('light');}catch(e){}}});$('reset').addEventListener('click',()=>{count=0;render();});$('close').addEventListener('click',()=>{if(inTelegram)tg.close();});})();
+</script></body></html>
